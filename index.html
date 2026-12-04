@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'sha256-wR78npie1GzO1Q1RJ4S7rejgkQp4gVIlqxMBPubXeBM='; style-src 'sha256-VAZiXJAhFc4+iCOshoapH/PkeCc4SsUzsJZ/1XcXoQ4='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
+    content="default-src 'none'; script-src 'sha256-wR78npie1GzO1Q1RJ4S7rejgkQp4gVIlqxMBPubXeBM='; style-src 'sha256-2JDoCojUvFRNqzW2pu9NPe3AEJ5+MGm9YBQg/lyH7vM='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
   />
   <title>TURBO Owner Panel</title>
   <style>
@@ -71,6 +71,21 @@
       padding-bottom: 1rem;
       margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--border);
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     .brand {
@@ -519,7 +534,7 @@
   <div class="container">
     <header class="topbar" role="banner">
       <div class="brand">
-        <h1 class="brand-title" id="appTitle"></h1>
+        <h1 class="brand-title"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABRBAMAAABvSs8YAAABjGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kj1Lw1AUht9+iCAVBx0cHILoZktaoaiIQ6sUF4eq0OqUpElbaNKQpkh3wcWh4KCbH4t/QHR18AcIgiCIP8BJFF20xPcmQotoz+Xc+5z3nnM4lwQI74MWlQHTcp18LiMVilvS4DNCXL4pWsNGX/u4D3Lv4v3z/rShkt7QeH7RlzTbcYHQIvlix7UFv5DHtIpSAsJR8ozDAcmy0MsBLwtWAy4IdjbyWXKNLJV7WO1hs9bUfmYQ08d0a3Od5yR9Ag3kkUMGElaxgizSSGKeexpxpJBghH/qj/z6NdRZq3G30YKDKsqowMUC1SyXzD5J9pEZ22hCRY05GqMSa0wojCw/0uniRmF1lXcWqyTOppN0dha6yJHYo+V3qzDLpWv+rUGOk02+KSG+7e9v1jBmU8ErYhlg4Mnz3qaBwQOg0/a8z1PP65wBkUfg2urW10+AuXfq7a6mHgJXe8D4Q1ebOgZGdoHLG1txFF+K0MOGAbyeA8NFYPSWv8H2N7zpbFW2Ql73AAAAMFBMVEXz8/AAAAD9/f3w8O/t7e2mpqaysrFwcG///wDBwr9qtGq+w74AAFV/Pz9FRS7/v78LKDF4AAAAEHRSTlP9AAedXBlQBwF3AzMDBAsE554ofQAAA3xJREFUeNrtW8FO2zAY/pykvYwVZ7edWriD2Nh9Y+MBENLumzRp2o3X4Akm7cQLTOJOJfoAC6u22yahHHZBgGKOS9t4B6BOWYidpEnsEp/c5Evyf/6t7/9/2yVQaVs+gxNdxq44HX7bpcvDOHYFDKDdgeyd7SUOAIRcSj//zJ92KffTkO8HDBZU22QS/8VRtNkZsFR0fSnYKscGhTbK9xibJ6U5t1a+x95pTGmUyzVyJ5nnpR0pwqnPS0/BmRqUuEAAgLxB7zAd6WzXSMkKlKH8Bsr7MqnlF/0aKYVr4L5aLPixcQ1t7QDhQRryz9s6Jx48EKoYEj04HYCEX2TIo1rlobwZ3VBqKDWUGkoPhlIlcWn74rZI3PQkBcyraY40GepMyYN70zuVpT4naUXmTMXmPBb97rBqSq5IvwNlaMSUoTV4id2OeDtUhlL1t97BNopXz3pDE5caSiaE2tXYj5mo8Twmoj4ziVIgK/jN81I8YM2QILE73FAvkTteMopH1dmDbe/9/bwXHrQDafZA03I8jShNxvvAvhJUTJplrUVcfcDt9jSnZlp7SeT+sg2d0Vk3+UakGSVRzUxyPf/av6PG9VMqPHEzia8RCREhLkXjpSYTr2HiuYs28TJl0EZQunLjiydaU2oTNTtPAKdjgJdeUJBvOmXipHgu62lWXBQ/Q0TckirL+iZeYvy0eiIp/23cxJPVS455XkpurihDzk2i5OzSgIyGSbfEjkBklDxER6UOWD3Ta3Pyc8wWihLrP/RM3AAvWbTMBdxaKJFg4bwU3WyXOL/ux4xsrSl98AErHPyXsaqex9OQ0legwIKwlpS2bMCLtKeUZc4MuDJewOzznBbkzsRjotWZ4xCL17bVobMW5KU0DhLfXThibYr+WU4LNCsuxn1D5OH6S9sA0NdYHjJnqrisauyqrVerOHlQHaUAAOEVfKjZuWgoNZTuazYQ2VDdvFaXB45VIPJTMasopVxd94ExwFu7nz6mW/Daz6R4PJCudZUs0ePjY4kF3e+ZKBEqPenslkSLEs4AtB9hIzpMtdGdt5dYWXHnepzCEMcv023kzDzF6y2eiG8sHqUiXhqWYE9rtlRdUtylGsZE6VAuY+KMBMFK/E4n6dix3UsTAHI6/ceE1bviLsAJo2DTy6S1Fg90lsdBLPFKmqynNIoN75PURYz1AcM/bzb9Dzn+enwAAAAASUVORK5CYII=" width="210" height="41" alt="TURBO"><span class="sr-only" id="appTitle"></span></h1>
         <span class="badge badge-accent" id="panelBadge"></span>
       </div>
       <div id="sessionBar" class="session-bar hidden">
