@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'sha256-wR78npie1GzO1Q1RJ4S7rejgkQp4gVIlqxMBPubXeBM='; style-src 'sha256-2JDoCojUvFRNqzW2pu9NPe3AEJ5+MGm9YBQg/lyH7vM='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
+    content="default-src 'none'; script-src 'sha256-HXXduSDZgKbZ7gFec/ra7tWrOtD38Gqe+Lha1gv/iGE='; style-src 'sha256-w+/uxwch7zGyALBbpJrmHeHpaWgmEFhktDMP2ISFbUU='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
   />
   <title>TURBO Owner Panel</title>
   <style>
@@ -71,21 +71,6 @@
       padding-bottom: 1rem;
       margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--border);
-    }
-
-    .brand-logo {
-      height: 34px;
-      width: auto;
-      display: block;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
 
     .brand {
@@ -262,6 +247,41 @@
     textarea {
       min-height: 96px;
       resize: vertical;
+    }
+
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .search-input-group {
+      flex: 1 1 320px;
+      min-width: 220px;
+    }
+
+    .search-input-group input[type="text"] {
+      width: 100%;
+    }
+
+    .search-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-count {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .hint {
@@ -534,7 +554,7 @@
   <div class="container">
     <header class="topbar" role="banner">
       <div class="brand">
-        <h1 class="brand-title"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABRBAMAAABvSs8YAAABjGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kj1Lw1AUht9+iCAVBx0cHILoZktaoaiIQ6sUF4eq0OqUpElbaNKQpkh3wcWh4KCbH4t/QHR18AcIgiCIP8BJFF20xPcmQotoz+Xc+5z3nnM4lwQI74MWlQHTcp18LiMVilvS4DNCXL4pWsNGX/u4D3Lv4v3z/rShkt7QeH7RlzTbcYHQIvlix7UFv5DHtIpSAsJR8ozDAcmy0MsBLwtWAy4IdjbyWXKNLJV7WO1hs9bUfmYQ08d0a3Od5yR9Ag3kkUMGElaxgizSSGKeexpxpJBghH/qj/z6NdRZq3G30YKDKsqowMUC1SyXzD5J9pEZ22hCRY05GqMSa0wojCw/0uniRmF1lXcWqyTOppN0dha6yJHYo+V3qzDLpWv+rUGOk02+KSG+7e9v1jBmU8ErYhlg4Mnz3qaBwQOg0/a8z1PP65wBkUfg2urW10+AuXfq7a6mHgJXe8D4Q1ebOgZGdoHLG1txFF+K0MOGAbyeA8NFYPSWv8H2N7zpbFW2Ql73AAAAMFBMVEXz8/AAAAD9/f3w8O/t7e2mpqaysrFwcG///wDBwr9qtGq+w74AAFV/Pz9FRS7/v78LKDF4AAAAEHRSTlP9AAedXBlQBwF3AzMDBAsE554ofQAAA3xJREFUeNrtW8FO2zAY/pykvYwVZ7edWriD2Nh9Y+MBENLumzRp2o3X4Akm7cQLTOJOJfoAC6u22yahHHZBgGKOS9t4B6BOWYidpEnsEp/c5Evyf/6t7/9/2yVQaVs+gxNdxq44HX7bpcvDOHYFDKDdgeyd7SUOAIRcSj//zJ92KffTkO8HDBZU22QS/8VRtNkZsFR0fSnYKscGhTbK9xibJ6U5t1a+x95pTGmUyzVyJ5nnpR0pwqnPS0/BmRqUuEAAgLxB7zAd6WzXSMkKlKH8Bsr7MqnlF/0aKYVr4L5aLPixcQ1t7QDhQRryz9s6Jx48EKoYEj04HYCEX2TIo1rlobwZ3VBqKDWUGkoPhlIlcWn74rZI3PQkBcyraY40GepMyYN70zuVpT4naUXmTMXmPBb97rBqSq5IvwNlaMSUoTV4id2OeDtUhlL1t97BNopXz3pDE5caSiaE2tXYj5mo8Twmoj4ziVIgK/jN81I8YM2QILE73FAvkTteMopH1dmDbe/9/bwXHrQDafZA03I8jShNxvvAvhJUTJplrUVcfcDt9jSnZlp7SeT+sg2d0Vk3+UakGSVRzUxyPf/av6PG9VMqPHEzia8RCREhLkXjpSYTr2HiuYs28TJl0EZQunLjiydaU2oTNTtPAKdjgJdeUJBvOmXipHgu62lWXBQ/Q0TckirL+iZeYvy0eiIp/23cxJPVS455XkpurihDzk2i5OzSgIyGSbfEjkBklDxER6UOWD3Ta3Pyc8wWihLrP/RM3AAvWbTMBdxaKJFg4bwU3WyXOL/ux4xsrSl98AErHPyXsaqex9OQ0legwIKwlpS2bMCLtKeUZc4MuDJewOzznBbkzsRjotWZ4xCL17bVobMW5KU0DhLfXThibYr+WU4LNCsuxn1D5OH6S9sA0NdYHjJnqrisauyqrVerOHlQHaUAAOEVfKjZuWgoNZTuazYQ2VDdvFaXB45VIPJTMasopVxd94ExwFu7nz6mW/Daz6R4PJCudZUs0ePjY4kF3e+ZKBEqPenslkSLEs4AtB9hIzpMtdGdt5dYWXHnepzCEMcv023kzDzF6y2eiG8sHqUiXhqWYE9rtlRdUtylGsZE6VAuY+KMBMFK/E4n6dix3UsTAHI6/ceE1bviLsAJo2DTy6S1Fg90lsdBLPFKmqynNIoN75PURYz1AcM/bzb9Dzn+enwAAAAASUVORK5CYII=" width="210" height="41" alt="TURBO"><span class="sr-only" id="appTitle"></span></h1>
+        <h1 class="brand-title" id="appTitle"></h1>
         <span class="badge badge-accent" id="panelBadge"></span>
       </div>
       <div id="sessionBar" class="session-bar hidden">
@@ -602,6 +622,21 @@
                   <option value="all" id="optStatusAll"></option>
                 </select>
                 <button type="button" id="refreshListingsBtn" class="secondary"></button>
+              </div>
+            </div>
+
+            <div class="search-bar">
+              <div class="search-input-group">
+                <label for="searchListingsInput" id="searchListingsLabel"></label>
+                <input
+                  id="searchListingsInput"
+                  type="text"
+                  maxlength="100"
+                />
+              </div>
+              <div class="search-meta">
+                <span id="listingsSearchCount" class="search-count" aria-live="polite"></span>
+                <button type="button" id="clearListingsSearchBtn" class="secondary"></button>
               </div>
             </div>
 
@@ -697,6 +732,21 @@
               <button type="button" id="refreshChangesBtn" class="secondary"></button>
             </div>
 
+            <div class="search-bar">
+              <div class="search-input-group">
+                <label for="searchChangesInput" id="searchChangesLabel"></label>
+                <input
+                  id="searchChangesInput"
+                  type="text"
+                  maxlength="100"
+                />
+              </div>
+              <div class="search-meta">
+                <span id="changesSearchCount" class="search-count" aria-live="polite"></span>
+                <button type="button" id="clearChangesSearchBtn" class="secondary"></button>
+              </div>
+            </div>
+
             <div id="changesFeedback" class="live-region" role="alert" aria-live="assertive"></div>
             <div id="changesContainer"></div>
             <p id="emptyChangesMsg" class="hint hidden"></p>
@@ -712,6 +762,21 @@
                 <p id="providersSubtitle" class="hint"></p>
               </div>
               <button type="button" id="refreshProvidersBtn" class="secondary"></button>
+            </div>
+
+            <div class="search-bar">
+              <div class="search-input-group">
+                <label for="searchProvidersInput" id="searchProvidersLabel"></label>
+                <input
+                  id="searchProvidersInput"
+                  type="text"
+                  maxlength="100"
+                />
+              </div>
+              <div class="search-meta">
+                <span id="providersSearchCount" class="search-count" aria-live="polite"></span>
+                <button type="button" id="clearProvidersSearchBtn" class="secondary"></button>
+              </div>
             </div>
 
             <div id="providersFeedback" class="live-region" role="alert" aria-live="assertive"></div>
@@ -754,6 +819,7 @@
     const SUPABASE_URL = "https://jhjtkwtpvdeoufqwzylf.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo";
     const MAX_PROFILE_LOGO_CHARS = 90000;
+    const MAX_SEARCH_QUERY_CHARS = 100;
     const PROFILE_LOGO_DATA_URI_RE = /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/;
     const ALLOWED_CATEGORIES = new Set([
       "news",
@@ -791,6 +857,15 @@
       tabListings: "Listings",
       tabProfileChanges: "Profile changes",
       tabProviders: "Providers",
+
+      searchListingsLabel: "Search listings",
+      searchChangesLabel: "Search profile changes",
+      searchProvidersLabel: "Search providers",
+      clearSearchBtn: "Clear search",
+      searchCountFormat: "{shown} of {total} shown",
+      noMatchingListings: "No listings match your search",
+      noMatchingChanges: "No profile changes match your search",
+      noMatchingProviders: "No providers match your search",
 
       listingsHeading: "Channel Listings",
       listingsSubtitle: "Select a row to inspect the full .turbotv manifest, stream URL, and license details.",
@@ -942,6 +1017,115 @@
       if (message) {
         el.classList.add(kind === "error" ? "live-error" : kind === "ok" ? "live-ok" : "live-info");
       }
+    }
+
+    // --- Search query normalization & pure filter functions ---
+
+    function normalizeSearchQuery(query) {
+      if (typeof query !== "string") return "";
+      return query.trim().slice(0, MAX_SEARCH_QUERY_CHARS).toLowerCase();
+    }
+
+    function includesNormalized(haystack, needle) {
+      if (!needle) return true;
+      if (typeof haystack !== "string") return false;
+      return haystack.toLowerCase().includes(needle);
+    }
+
+    function resolveProviderMeta(providerId, providersLookup) {
+      if (!providerId) return null;
+      if (providersLookup instanceof Map) {
+        return providersLookup.get(providerId) || null;
+      }
+      if (Array.isArray(providersLookup)) {
+        return providersLookup.find((p) => p && p.id === providerId) || null;
+      }
+      if (providersLookup && typeof providersLookup === "object") {
+        return providersLookup[providerId] || null;
+      }
+      return null;
+    }
+
+    function filterListings(rows, query, providersLookup) {
+      if (!Array.isArray(rows)) return [];
+      const needle = normalizeSearchQuery(query);
+      if (!needle) return rows.slice();
+      const lookup = providersLookup !== undefined ? providersLookup : state.providersById;
+
+      return rows.filter((row) => {
+        if (!row || typeof row !== "object") return false;
+        const provider = resolveProviderMeta(row.provider_id, lookup);
+        const channelName =
+          row.data && row.data.channel && typeof row.data.channel.name === "string"
+            ? row.data.channel.name
+            : "";
+        const channelKey = typeof row.channel_key === "string" ? row.channel_key : "";
+        const providerDisplayName =
+          (provider && typeof provider.display_name === "string" ? provider.display_name : "") ||
+          (row.data && row.data.provider && typeof row.data.provider.name === "string"
+            ? row.data.provider.name
+            : "");
+        const providerSlug =
+          (provider && typeof provider.slug === "string" ? provider.slug : "") ||
+          (row.data && row.data.provider && typeof row.data.provider.id === "string"
+            ? row.data.provider.id
+            : "");
+
+        return (
+          includesNormalized(channelName, needle) ||
+          includesNormalized(channelKey, needle) ||
+          includesNormalized(providerDisplayName, needle) ||
+          includesNormalized(providerSlug, needle)
+        );
+      });
+    }
+
+    function filterProfileChanges(rows, query, providersLookup) {
+      if (!Array.isArray(rows)) return [];
+      const needle = normalizeSearchQuery(query);
+      if (!needle) return rows.slice();
+      const lookup = providersLookup !== undefined ? providersLookup : state.providersById;
+
+      return rows.filter((row) => {
+        if (!row || typeof row !== "object") return false;
+        const provider = resolveProviderMeta(row.provider_id, lookup);
+        const providerDisplayName =
+          (typeof row.provider_display_name === "string" ? row.provider_display_name : "") ||
+          (provider && typeof provider.display_name === "string" ? provider.display_name : "");
+        const providerSlug =
+          (typeof row.provider_slug === "string" ? row.provider_slug : "") ||
+          (provider && typeof provider.slug === "string" ? provider.slug : "");
+        const requestedName = typeof row.display_name === "string" ? row.display_name : "";
+        const reviewNote = typeof row.review_note === "string" ? row.review_note : "";
+
+        return (
+          includesNormalized(providerDisplayName, needle) ||
+          includesNormalized(providerSlug, needle) ||
+          includesNormalized(requestedName, needle) ||
+          includesNormalized(reviewNote, needle)
+        );
+      });
+    }
+
+    function filterProviders(rows, query) {
+      if (!Array.isArray(rows)) return [];
+      const needle = normalizeSearchQuery(query);
+      if (!needle) return rows.slice();
+
+      return rows.filter((row) => {
+        if (!row || typeof row !== "object") return false;
+        const displayName = typeof row.display_name === "string" ? row.display_name : "";
+        const slug = typeof row.slug === "string" ? row.slug : "";
+        const website = typeof row.website === "string" ? row.website : "";
+        const kind = typeof row.kind === "string" ? row.kind : "";
+
+        return (
+          includesNormalized(displayName, needle) ||
+          includesNormalized(slug, needle) ||
+          includesNormalized(website, needle) ||
+          includesNormalized(kind, needle)
+        );
+      });
     }
 
     // --- Reused validator functions from portal/index.html ---
@@ -1159,6 +1343,11 @@
       pendingListingDecision: null, // "approved" | "rejected" | null
       profileChanges: [],
       pendingProviderAction: null, // { provider, action: "activate" | "deactivate" | "official" | "community" }
+      searchQueries: {
+        listings: "",
+        changes: "",
+        providers: ""
+      },
       refreshTimer: null
     };
 
@@ -1197,6 +1386,18 @@
       scheduleTokenRefresh();
     }
 
+    function resetSearchInputs() {
+      state.searchQueries.listings = "";
+      state.searchQueries.changes = "";
+      state.searchQueries.providers = "";
+      const lInput = document.getElementById("searchListingsInput");
+      const cInput = document.getElementById("searchChangesInput");
+      const pInput = document.getElementById("searchProvidersInput");
+      if (lInput) lInput.value = "";
+      if (cInput) cInput.value = "";
+      if (pInput) pInput.value = "";
+    }
+
     function clearAllSessionState() {
       if (state.refreshTimer) {
         clearTimeout(state.refreshTimer);
@@ -1214,6 +1415,7 @@
       state.pendingListingDecision = null;
       state.profileChanges = [];
       state.pendingProviderAction = null;
+      resetSearchInputs();
     }
 
     function scheduleTokenRefresh() {
@@ -1341,6 +1543,13 @@
       document.getElementById("tabChangesBtn").textContent = STRINGS.tabProfileChanges;
       document.getElementById("tabProvidersBtn").textContent = STRINGS.tabProviders;
 
+      document.getElementById("searchListingsLabel").textContent = STRINGS.searchListingsLabel;
+      document.getElementById("searchChangesLabel").textContent = STRINGS.searchChangesLabel;
+      document.getElementById("searchProvidersLabel").textContent = STRINGS.searchProvidersLabel;
+      document.getElementById("clearListingsSearchBtn").textContent = STRINGS.clearSearchBtn;
+      document.getElementById("clearChangesSearchBtn").textContent = STRINGS.clearSearchBtn;
+      document.getElementById("clearProvidersSearchBtn").textContent = STRINGS.clearSearchBtn;
+
       document.getElementById("listingsHeading").textContent = STRINGS.listingsHeading;
       document.getElementById("listingsSubtitle").textContent = STRINGS.listingsSubtitle;
       document.getElementById("filterStatusLabel").textContent = STRINGS.filterStatusLabel;
@@ -1356,7 +1565,6 @@
       document.getElementById("colProvider").textContent = STRINGS.colProvider;
       document.getElementById("colStatus").textContent = STRINGS.colStatus;
       document.getElementById("colCreated").textContent = STRINGS.colCreated;
-      document.getElementById("emptyListingsMsg").textContent = STRINGS.emptyListings;
 
       document.getElementById("detailHeading").textContent = STRINGS.detailHeading;
       document.getElementById("closeDetailBtn").textContent = STRINGS.closeDetailBtn;
@@ -1379,7 +1587,6 @@
       document.getElementById("changesHeading").textContent = STRINGS.changesHeading;
       document.getElementById("changesSubtitle").textContent = STRINGS.changesSubtitle;
       document.getElementById("refreshChangesBtn").textContent = STRINGS.refreshChangesBtn;
-      document.getElementById("emptyChangesMsg").textContent = STRINGS.emptyChanges;
 
       document.getElementById("providersHeading").textContent = STRINGS.providersHeading;
       document.getElementById("providersSubtitle").textContent = STRINGS.providersSubtitle;
@@ -1391,7 +1598,6 @@
       document.getElementById("colProvKind").textContent = STRINGS.colProvKind;
       document.getElementById("colProvActive").textContent = STRINGS.colProvActive;
       document.getElementById("colProvActions").textContent = STRINGS.colProvActions;
-      document.getElementById("emptyProvidersMsg").textContent = STRINGS.emptyProviders;
       document.getElementById("confirmProviderActionBtn").textContent = STRINGS.confirmProviderBtn;
       document.getElementById("cancelProviderActionBtn").textContent = STRINGS.cancelActionBtn;
     }
@@ -1479,6 +1685,11 @@
       return box;
     }
 
+    function updateSearchCount(el, shown, total) {
+      if (!el) return;
+      el.textContent = formatStr(STRINGS.searchCountFormat, { shown, total });
+    }
+
     // --- Data Loading ---
 
     async function loadProviders() {
@@ -1537,15 +1748,24 @@
     function renderListingsTable() {
       const tbody = document.getElementById("listingsBody");
       const emptyMsg = document.getElementById("emptyListingsMsg");
+      const countEl = document.getElementById("listingsSearchCount");
       tbody.textContent = "";
 
-      if (state.listings.length === 0) {
+      const total = state.listings.length;
+      const filtered = filterListings(state.listings, state.searchQueries.listings, state.providersById);
+      updateSearchCount(countEl, filtered.length, total);
+
+      if (filtered.length === 0) {
+        emptyMsg.textContent =
+          normalizeSearchQuery(state.searchQueries.listings)
+            ? STRINGS.noMatchingListings
+            : STRINGS.emptyListings;
         emptyMsg.classList.remove("hidden");
         return;
       }
       emptyMsg.classList.add("hidden");
 
-      for (const item of state.listings) {
+      for (const item of filtered) {
         const tr = document.createElement("tr");
         tr.className = "clickable-row";
         tr.tabIndex = 0;
@@ -1819,15 +2039,28 @@
     function renderProfileChangesList() {
       const container = document.getElementById("changesContainer");
       const emptyMsg = document.getElementById("emptyChangesMsg");
+      const countEl = document.getElementById("changesSearchCount");
       container.textContent = "";
 
-      if (state.profileChanges.length === 0) {
+      const total = state.profileChanges.length;
+      const filtered = filterProfileChanges(
+        state.profileChanges,
+        state.searchQueries.changes,
+        state.providersById
+      );
+      updateSearchCount(countEl, filtered.length, total);
+
+      if (filtered.length === 0) {
+        emptyMsg.textContent =
+          normalizeSearchQuery(state.searchQueries.changes)
+            ? STRINGS.noMatchingChanges
+            : STRINGS.emptyChanges;
         emptyMsg.classList.remove("hidden");
         return;
       }
       emptyMsg.classList.add("hidden");
 
-      for (const change of state.profileChanges) {
+      for (const change of filtered) {
         const provider = state.providersById.get(change.provider_id);
         const providerLabel = provider
           ? `${provider.display_name || provider.slug} (${provider.slug})`
@@ -2060,15 +2293,24 @@
     function renderProvidersTable() {
       const tbody = document.getElementById("providersBody");
       const emptyMsg = document.getElementById("emptyProvidersMsg");
+      const countEl = document.getElementById("providersSearchCount");
       tbody.textContent = "";
 
-      if (state.providers.length === 0) {
+      const total = state.providers.length;
+      const filtered = filterProviders(state.providers, state.searchQueries.providers);
+      updateSearchCount(countEl, filtered.length, total);
+
+      if (filtered.length === 0) {
+        emptyMsg.textContent =
+          normalizeSearchQuery(state.searchQueries.providers)
+            ? STRINGS.noMatchingProviders
+            : STRINGS.emptyProviders;
         emptyMsg.classList.remove("hidden");
         return;
       }
       emptyMsg.classList.add("hidden");
 
-      for (const provider of state.providers) {
+      for (const provider of filtered) {
         const tr = document.createElement("tr");
 
         const logoTd = document.createElement("td");
@@ -2326,6 +2568,51 @@
       document.getElementById("tabChangesBtn").addEventListener("click", () => switchTab("changes"));
       document.getElementById("tabProvidersBtn").addEventListener("click", () => switchTab("providers"));
 
+      const searchListingsInput = document.getElementById("searchListingsInput");
+      searchListingsInput.addEventListener("input", (e) => {
+        state.searchQueries.listings = String(e.target.value || "").slice(0, MAX_SEARCH_QUERY_CHARS);
+        if (e.target.value !== state.searchQueries.listings) {
+          e.target.value = state.searchQueries.listings;
+        }
+        renderListingsTable();
+      });
+      document.getElementById("clearListingsSearchBtn").addEventListener("click", () => {
+        state.searchQueries.listings = "";
+        searchListingsInput.value = "";
+        renderListingsTable();
+        searchListingsInput.focus();
+      });
+
+      const searchChangesInput = document.getElementById("searchChangesInput");
+      searchChangesInput.addEventListener("input", (e) => {
+        state.searchQueries.changes = String(e.target.value || "").slice(0, MAX_SEARCH_QUERY_CHARS);
+        if (e.target.value !== state.searchQueries.changes) {
+          e.target.value = state.searchQueries.changes;
+        }
+        renderProfileChangesList();
+      });
+      document.getElementById("clearChangesSearchBtn").addEventListener("click", () => {
+        state.searchQueries.changes = "";
+        searchChangesInput.value = "";
+        renderProfileChangesList();
+        searchChangesInput.focus();
+      });
+
+      const searchProvidersInput = document.getElementById("searchProvidersInput");
+      searchProvidersInput.addEventListener("input", (e) => {
+        state.searchQueries.providers = String(e.target.value || "").slice(0, MAX_SEARCH_QUERY_CHARS);
+        if (e.target.value !== state.searchQueries.providers) {
+          e.target.value = state.searchQueries.providers;
+        }
+        renderProvidersTable();
+      });
+      document.getElementById("clearProvidersSearchBtn").addEventListener("click", () => {
+        state.searchQueries.providers = "";
+        searchProvidersInput.value = "";
+        renderProvidersTable();
+        searchProvidersInput.focus();
+      });
+
       document.getElementById("listingStatusFilter").addEventListener("change", async (e) => {
         state.listingStatusFilter = e.target.value;
         closeListingDetail();
@@ -2362,6 +2649,9 @@
       window.validateProfileLogo = validateProfileLogo;
       window.validateRejectNote = validateRejectNote;
       window.buildProviderKindChangePrompt = buildProviderKindChangePrompt;
+      window.filterListings = filterListings;
+      window.filterProfileChanges = filterProfileChanges;
+      window.filterProviders = filterProviders;
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
