@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'sha256-HXXduSDZgKbZ7gFec/ra7tWrOtD38Gqe+Lha1gv/iGE='; style-src 'sha256-w+/uxwch7zGyALBbpJrmHeHpaWgmEFhktDMP2ISFbUU='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
+    content="default-src 'none'; script-src 'sha256-eSae5ST9BIeln5IwOENOS8EVl07pgyrSayYTnRXcGjs='; style-src 'sha256-w+/uxwch7zGyALBbpJrmHeHpaWgmEFhktDMP2ISFbUU='; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data: 'self'; base-uri 'none'; form-action 'none';"
   />
   <title>TURBO Owner Panel</title>
   <style>
@@ -697,6 +697,7 @@
             <div class="row-actions" id="listingModerationBar">
               <button type="button" id="startApproveListingBtn" class="approve-btn"></button>
               <button type="button" id="startRejectListingBtn" class="danger"></button>
+              <button type="button" id="deleteListingBtn" class="danger hidden"></button>
             </div>
 
             <!-- In-page confirmation for Approve / Reject listing -->
@@ -820,6 +821,7 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo";
     const MAX_PROFILE_LOGO_CHARS = 90000;
     const MAX_SEARCH_QUERY_CHARS = 100;
+    const TWO_CLICK_DELETE_MS = 5000;
     const PROFILE_LOGO_DATA_URI_RE = /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/;
     const ALLOWED_CATEGORIES = new Set([
       "news",
@@ -907,6 +909,10 @@
 
       startApproveListingBtn: "Approve Listing",
       startRejectListingBtn: "Reject Listing",
+      deleteListingBtn: "Delete listing",
+      pressAgainToDeleteBtn: "Press again to delete",
+      deletingListing: "Deleting listing...",
+      listingDeleted: "Listing deleted.",
       confirmApproveListingTitle: "Confirm Listing Approval",
       confirmApproveListingDesc: "Approve \"{name}\" ({key}) so it becomes live in the public catalog?",
       confirmApproveBtn: "Confirm Approve",
@@ -1017,6 +1023,16 @@
       if (message) {
         el.classList.add(kind === "error" ? "live-error" : kind === "ok" ? "live-ok" : "live-info");
       }
+    }
+
+    function canDeleteListing(status, role) {
+      if (role === "owner") {
+        return status === "approved" || status === "rejected";
+      }
+      if (role === "provider") {
+        return status === "approved" || status === "rejected" || status === "withdrawn";
+      }
+      return false;
     }
 
     // --- Search query normalization & pure filter functions ---
@@ -1334,15 +1350,17 @@
     const state = {
       session: null,
       owner: null,
-      activeTab: "listings", // "listings" | "changes" | "providers"
+      activeTab: "listings",
       providers: [],
       providersById: new Map(),
       listings: [],
       listingStatusFilter: "pending",
       selectedListingId: null,
-      pendingListingDecision: null, // "approved" | "rejected" | null
+      pendingListingDecision: null,
+      armedDeleteListingId: null,
+      deleteArmTimer: null,
       profileChanges: [],
-      pendingProviderAction: null, // { provider, action: "activate" | "deactivate" | "official" | "community" }
+      pendingProviderAction: null,
       searchQueries: {
         listings: "",
         changes: "",
@@ -1350,6 +1368,18 @@
       },
       refreshTimer: null
     };
+
+    function disarmDeleteListing() {
+      if (state.deleteArmTimer) {
+        clearTimeout(state.deleteArmTimer);
+        state.deleteArmTimer = null;
+      }
+      state.armedDeleteListingId = null;
+      const btn = document.getElementById("deleteListingBtn");
+      if (btn) {
+        btn.textContent = STRINGS.deleteListingBtn;
+      }
+    }
 
     function loadSession() {
       try {
@@ -1399,6 +1429,7 @@
     }
 
     function clearAllSessionState() {
+      disarmDeleteListing();
       if (state.refreshTimer) {
         clearTimeout(state.refreshTimer);
         state.refreshTimer = null;
@@ -1580,6 +1611,7 @@
       document.getElementById("fullTurbotvLabel").textContent = STRINGS.fullTurbotvLabel;
       document.getElementById("startApproveListingBtn").textContent = STRINGS.startApproveListingBtn;
       document.getElementById("startRejectListingBtn").textContent = STRINGS.startRejectListingBtn;
+      document.getElementById("deleteListingBtn").textContent = STRINGS.deleteListingBtn;
       document.getElementById("listingRejectNoteLabel").textContent = STRINGS.listingRejectNoteLabel;
       document.getElementById("listingRejectNoteHint").textContent = STRINGS.listingRejectNoteHint;
       document.getElementById("cancelListingActionBtn").textContent = STRINGS.cancelActionBtn;
@@ -1808,6 +1840,7 @@
         tr.appendChild(createdTd);
 
         const openDetail = () => {
+          disarmDeleteListing();
           state.selectedListingId = item.id;
           state.pendingListingDecision = null;
           renderListingsTable();
@@ -1823,6 +1856,25 @@
         });
 
         tbody.appendChild(tr);
+      }
+    }
+
+    function syncDeleteListingButton(item) {
+      const deleteBtn = document.getElementById("deleteListingBtn");
+      if (!deleteBtn || !item) return;
+      if (canDeleteListing(item.status, "owner")) {
+        deleteBtn.classList.remove("hidden");
+        deleteBtn.disabled = false;
+        deleteBtn.textContent =
+          state.armedDeleteListingId === item.id
+            ? STRINGS.pressAgainToDeleteBtn
+            : STRINGS.deleteListingBtn;
+      } else {
+        if (state.armedDeleteListingId === item.id) {
+          disarmDeleteListing();
+        }
+        deleteBtn.classList.add("hidden");
+        deleteBtn.textContent = STRINGS.deleteListingBtn;
       }
     }
 
@@ -1882,12 +1934,14 @@
 
       document.getElementById("fullTurbotvPre").textContent = rawJsonString;
 
+      syncDeleteListingButton(item);
       setLiveMessage(document.getElementById("detailFeedback"), "", "info");
       hideListingConfirmBox();
       card.classList.remove("hidden");
     }
 
     function closeListingDetail() {
+      disarmDeleteListing();
       state.selectedListingId = null;
       state.pendingListingDecision = null;
       hideListingConfirmBox();
@@ -1895,9 +1949,55 @@
       renderListingsTable();
     }
 
+    async function handleDeleteListingClick() {
+      const item = state.listings.find((x) => x.id === state.selectedListingId);
+      if (!item || !canDeleteListing(item.status, "owner")) return;
+
+      const detailFeedback = document.getElementById("detailFeedback");
+      const globalFeedback = document.getElementById("globalFeedback");
+      const deleteBtn = document.getElementById("deleteListingBtn");
+
+      if (state.armedDeleteListingId !== item.id) {
+        disarmDeleteListing();
+        state.armedDeleteListingId = item.id;
+        deleteBtn.textContent = STRINGS.pressAgainToDeleteBtn;
+        state.deleteArmTimer = setTimeout(() => {
+          if (state.armedDeleteListingId === item.id) {
+            disarmDeleteListing();
+          }
+        }, TWO_CLICK_DELETE_MS);
+        return;
+      }
+
+      disarmDeleteListing();
+      deleteBtn.disabled = true;
+      setLiveMessage(detailFeedback, STRINGS.deletingListing, "info");
+
+      try {
+        const res = await apiRequest(`/rest/v1/listings?id=eq.${encodeURIComponent(item.id)}`, {
+          method: "DELETE",
+          headers: {
+            Prefer: "return=representation"
+          }
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(extractServerErrorMessage(errBody, res.status));
+        }
+        closeListingDetail();
+        await loadListings();
+        setLiveMessage(globalFeedback, STRINGS.listingDeleted, "ok");
+      } catch (err) {
+        setLiveMessage(detailFeedback, err && err.message ? err.message : STRINGS.networkError, "error");
+      } finally {
+        deleteBtn.disabled = false;
+      }
+    }
+
     function showListingConfirmBox(decision) {
       const item = state.listings.find((x) => x.id === state.selectedListingId);
       if (!item) return;
+      disarmDeleteListing();
       state.pendingListingDecision = decision;
 
       const box = document.getElementById("listingConfirmBox");
@@ -2088,7 +2188,6 @@
         const compareGrid = document.createElement("div");
         compareGrid.className = "compare-grid";
 
-        // Current profile column
         const currentCol = document.createElement("div");
         currentCol.className = "compare-col";
         const curTitle = document.createElement("h4");
@@ -2106,7 +2205,6 @@
           currentCol.appendChild(noLogo);
         }
 
-        // Requested update column (logo shown at real size)
         const reqCol = document.createElement("div");
         reqCol.className = "compare-col";
         const reqTitle = document.createElement("h4");
@@ -2132,7 +2230,6 @@
         compareGrid.appendChild(reqCol);
         card.appendChild(compareGrid);
 
-        // Action buttons + per-card inline confirmation box
         const actionRow = document.createElement("div");
         actionRow.className = "row-actions";
 
@@ -2545,6 +2642,7 @@
     }
 
     async function switchTab(tabName) {
+      disarmDeleteListing();
       state.activeTab = tabName;
       setLiveMessage(document.getElementById("globalFeedback"), "", "info");
       hideListingConfirmBox();
@@ -2627,6 +2725,9 @@
         .getElementById("startRejectListingBtn")
         .addEventListener("click", () => showListingConfirmBox("rejected"));
       document
+        .getElementById("deleteListingBtn")
+        .addEventListener("click", handleDeleteListingClick);
+      document
         .getElementById("confirmListingActionBtn")
         .addEventListener("click", executeListingDecision);
       document
@@ -2652,6 +2753,7 @@
       window.filterListings = filterListings;
       window.filterProfileChanges = filterProfileChanges;
       window.filterProviders = filterProviders;
+      window.canDeleteListing = canDeleteListing;
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
